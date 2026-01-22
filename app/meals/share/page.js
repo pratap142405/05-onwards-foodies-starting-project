@@ -46,7 +46,10 @@ export default function ShareMealPage() {
             <input type="text" id="summary" name="summary" required />
           </p>
           <p>
-            <label htmlFor="instructions">Instructions</label>
+            <label htmlFor="price">Price</label>
+            <input type="number" id="price" name="price" step="0.01" required />
+          </p>
+          <p>
             <textarea
               id="instructions"
               name="instructions"

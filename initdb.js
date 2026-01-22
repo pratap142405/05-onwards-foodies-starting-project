@@ -23,6 +23,7 @@ const dummyMeals = [
     `,
     creator: 'John Doe',
     creator_email: 'johndoe@example.com',
+    price: 40,
   },
   {
     title: 'Spicy Curry',
@@ -48,6 +49,7 @@ const dummyMeals = [
     `,
     creator: 'Max Schwarz',
     creator_email: 'max@example.com',
+    price: 50,
   },
   {
     title: 'Homemade Dumplings',
@@ -70,6 +72,7 @@ const dummyMeals = [
     `,
     creator: 'Emily Chen',
     creator_email: 'emilychen@example.com',
+    price: 60,
   },
   {
     title: 'Classic Mac n Cheese',
@@ -95,6 +98,7 @@ const dummyMeals = [
     `,
     creator: 'Laura Smith',
     creator_email: 'laurasmith@example.com',
+    price: 80,
   },
   {
     title: 'Authentic Pizza',
@@ -117,6 +121,7 @@ const dummyMeals = [
     `,
     creator: 'Mario Rossi',
     creator_email: 'mariorossi@example.com',
+    price: 90,
   },
   {
     title: 'Wiener Schnitzel',
@@ -139,6 +144,7 @@ const dummyMeals = [
  `,
     creator: 'Franz Huber',
     creator_email: 'franzhuber@example.com',
+    price: 100,
   },
   {
     title: 'Fresh Tomato Salad',
@@ -161,6 +167,7 @@ const dummyMeals = [
     `,
     creator: 'Sophia Green',
     creator_email: 'sophiagreen@example.com',
+    price: 10,
   },
 ];
 
@@ -173,9 +180,29 @@ db.prepare(`
        summary TEXT NOT NULL,
        instructions TEXT NOT NULL,
        creator TEXT NOT NULL,
-       creator_email TEXT NOT NULL
+       creator_email TEXT NOT NULL,
+       price numeric DEFAULT 9.99
     )
 `).run();
+
+db.prepare(`
+   CREATE TABLE IF NOT EXISTS orders (
+       id INTEGER PRIMARY KEY AUTOINCREMENT,
+       meal_id INTEGER NOT NULL,
+       name TEXT,
+       email TEXT,
+       address TEXT,
+       contact TEXT,
+       amount NUMERIC NOT NULL,
+       razorpay_payment_id TEXT,
+       razorpay_order_id TEXT,
+       razorpay_signature TEXT,
+       status TEXT DEFAULT 'pending',
+       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )
+`).run();
+
+
 
 async function initData() {
   const stmt = db.prepare(`
@@ -187,7 +214,8 @@ async function initData() {
          @summary,
          @instructions,
          @creator,
-         @creator_email
+         @creator_email,
+         @price
       )
    `);
 
@@ -196,4 +224,4 @@ async function initData() {
   }
 }
 
-initData();
+initData().catch(err => console.error(err));

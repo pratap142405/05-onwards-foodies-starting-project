@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import classes from "./meal-item.module.css";
 
-export default function MealItems({ title, slug, image, summary, creator }) {
+
+export default function MealItems({  id ,title, slug, image, summary, creator, price }) {
+    
     return (
         <article className={classes.meal}>
             <header>
@@ -17,6 +19,7 @@ export default function MealItems({ title, slug, image, summary, creator }) {
             <div className={classes.content}>
                 <p className={classes.summary}>{summary}</p>
                 <div className={classes.actions}>
+                    <Link href={`/order?mealId=${id}&price=${price}`}>Order Now</Link>
                     <Link href={`/meals/${slug}`}>View Details</Link>
                 </div>
             </div>
